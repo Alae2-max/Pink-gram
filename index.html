@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pinkgram — منصة اجتماعية</title>
+<meta name="description" content="Pinkgram — منصة اجتماعية وردية بسيطة، HTML/CSS/JS فقط، بلا باكند."/>
+<link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+
+<!-- =============== AUTH SCREEN =============== -->
+<section id="view-auth" class="view auth-body">
+  <div class="auth-shell">
+    <div class="auth-card glass">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Pinkgram</div>
+      </div>
+      <p class="auth-sub">شارك لحظاتك بأسلوب وردي ✨</p>
+
+      <button id="googleBtn" class="btn-google">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.3l6.7-6.7C35.6 2.4 30.1 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.9 7.2l7.6 5.9c4.4-4.1 7.1-10.1 7.1-17.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.1 0 11.3-2 15-5.5l-7.6-5.9c-2.1 1.4-4.8 2.3-7.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        متابعة عبر Google
+      </button>
+
+      <div class="divider">أو</div>
+
+      <form id="localForm" class="auth-form">
+        <label>اسم المستخدم<input name="username" placeholder="مثال: sara" required/></label>
+        <label>البريد الإلكتروني<input name="email" type="email" placeholder="you@mail.com" required/></label>
+        <button class="btn-primary" type="submit">دخول</button>
+      </form>
+      <p class="auth-foot">بالمتابعة أنت توافق على الشروط والخصوصية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============== APP SHELL (topbar + view container + bottombar) =============== -->
+<div id="app" class="hidden">
+  <header class="topbar glass">
+    <div class="brand small">
+      <div class="brand-mark"></div>
+      <div class="brand-name" style="font-size:20px">Pinkgram</div>
+    </div>
+    <div class="search-wrap"><input id="topSearch" placeholder="بحث..."/></div>
+    <div class="top-actions">
+      <a href="#/notifications" title="إشعارات">♥</a>
+      <a href="#/messages" title="رسائل">✉</a>
+      <a href="#/settings" title="إعدادات">⚙</a>
+    </div>
+  </header>
+
+  <main id="viewRoot"></main>
+
+  <nav class="bottombar glass">
+    <a href="#/feed" data-nav="feed">🏠</a>
+    <a href="#/explore" data-nav="explore">🔍</a>
+    <a href="#/create" class="fab" data-nav="create">＋</a>
+    <a href="#/reels" data-nav="reels">▶</a>
+    <a href="#/profile" data-nav="profile">👤</a>
+  </nav>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="modalRoot"></div>
+
+<!-- =============== TEMPLATES (rendered by app.js) =============== -->
+<template id="tpl-feed">
+  <div class="feed-shell">
+    <div class="stories glass" id="stories"></div>
+    <div id="posts"></div>
+    <div class="sentinel" id="sentinel">تحميل...</div>
+  </div>
+</template>
+
+<template id="tpl-explore">
+  <div class="explore-shell">
+    <div class="chips" id="chips"></div>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</template>
+
+<template id="tpl-reels">
+  <div class="reels-wrap"><div class="reels-shell" id="reels"></div></div>
+</template>
+
+<template id="tpl-messages">
+  <div class="chat-shell">
+    <aside class="chat-list glass" id="chatList"></aside>
+    <section class="chat-view glass">
+      <div class="chat-head" id="chatHead">اختر محادثة</div>
+      <div class="chat-body" id="chatBody"></div>
+      <form class="chat-input" id="chatForm">
+        <button type="button" class="ic">😊</button>
+        <input id="chatInput" placeholder="اكتب رسالة..." autocomplete="off"/>
+        <button class="send" type="submit">➤</button>
+      </form>
+    </section>
+  </div>
+</template>
+
+<template id="tpl-notifications">
+  <div class="notif-shell">
+    <div class="section-title">اليوم</div>
+    <ul class="notif-list glass" id="notifToday"></ul>
+    <div class="section-title">هذا الأسبوع</div>
+    <ul class="notif-list glass" id="notifWeek"></ul>
+  </div>
+</template>
+
+<template id="tpl-profile">
+  <div class="profile-shell">
+    <div class="profile-head glass">
+      <div class="avatar-xl" id="pAvatar"></div>
+      <div>
+        <div class="profile-name-row">
+          <h1 id="pName"></h1>
+          <button class="btn-ghost" id="editBtn">تعديل الملف</button>
+          <button class="btn-ghost" id="logoutBtn">خروج</button>
+        </div>
+        <ul class="profile-stats">
+          <li><b id="pPosts">0</b><span>منشور</span></li>
+          <li><b>1.2k</b><span>متابع</span></li>
+          <li><b>340</b><span>متابَع</span></li>
+        </ul>
+        <p class="bio" id="pBio"></p>
+      </div>
+    </div>
+    <div class="highlights glass" id="highlights"></div>
+    <div class="tabs"><div class="tab active">المنشورات</div><div class="tab">محفوظات</div><div class="tab">موسوم</div></div>
+    <div class="grid3" id="pGrid"></div>
+  </div>
+</template>
+
+<template id="tpl-create">
+  <div class="create-shell">
+    <div class="create-card glass">
+      <h1>منشور جديد</h1>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" hidden/>
+        <div id="dropInner">
+          <div class="drop-ic">＋</div>
+          <div>اسحب صورة أو انقر للاختيار</div>
+        </div>
+      </label>
+      <textarea id="caption" rows="3" placeholder="اكتب وصفًا..."></textarea>
+      <div class="row">
+        <button class="btn-ghost" id="draftBtn">حفظ كمسودة</button>
+        <button class="btn-primary" id="publishBtn">نشر</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-settings">
+  <div class="settings-shell">
+    <div class="card glass"><h2>الحساب</h2>
+      <div class="switch"><span>الوضع الداكن</span><label><input type="checkbox" id="setDark"/><i></i></label></div>
+      <div class="switch"><span>تقليل الحركة</span><label><input type="checkbox" id="setReduce"/><i></i></label></div>
+      <div class="switch"><span>حساب خاص</span><label><input type="checkbox" id="setPriv"/><i></i></label></div>
+      <div class="switch"><span>إظهار الحالة</span><label><input type="checkbox" id="setStatus"/><i></i></label></div>
+    </div>
+    <div class="card glass"><h2>البيانات</h2>
+      <div class="row" style="justify-content:flex-start;gap:8px">
+        <button class="btn-ghost" id="clearBtn">مسح كل البيانات</button>
+        <button class="btn-primary" id="logoutBtn2">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="./app.js"></script>
+</body>
+</html>
